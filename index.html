@@ -191,6 +191,65 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors'
 }).addTo(map);
 
+// 3. Buat variabel penanda (marker) global agar bisa dipindah-pindah nantinya
+let marker;
+
+function cariData(){
+
+    let kota = $("#inputKota").val().trim();
+
+    if(kota == ""){
+        alert("Silakan masukkan nama kota.");
+        return;
+    }
+
+    let urlapi = "https://api.maptiler.com/geocoding/" + encodeURIComponent(kota) + ".json?key=bE96Xx691CNIbLIqfsQL";
+
+    $.ajax({
+        url: urlapi,
+        method: "GET",
+        success: function(data){
+            console.log(data);
+
+            if(data.features.length == 0){
+                alert("Kota tidak ditemukan.");
+                return;
+            }
+
+            let f = data.features[0];
+
+            $("#placeid").html(f.id);
+            $("#lokasi").html(f.text);
+            $("#tipe").html(f.place_type[0]);
+
+            let lon = f.geometry.coordinates[0];
+            let lat = f.geometry.coordinates[1];
+
+            $("#koordinat").html(
+                lon.toFixed(5) + ", " + lat.toFixed(5)
+            );
+
+            // ================= PETA INTERAKTIF UPDATE =================
+            // Jika penanda sebelumnya sudah ada di peta, hapus dulu supaya tidak menumpuk
+            if (marker) {
+                map.removeLayer(marker);
+            }
+
+            // Arahkan kamera peta ke koordinat baru secara smooth dengan animasi zoom level 12
+            map.flyTo([lat, lon], 12);
+
+            // Pasang marker baru di titik koordinat target lengkap dengan Popup Info Nama Kota
+            marker = L.marker([lat, lon]).addTo(map)
+                .bindPopup("<b>" + f.text + "</b><br>Koordinat: " + lat.toFixed(5) + ", " + lon.toFixed(5))
+                .openPopup();
+        },
+        error: function(error){
+            console.log(error);
+            alert("Terjadi kesalahan saat mengambil data.");
+        }
+    });
+}
+
 
 </script>
 
