@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geolocation API with Live Map</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, Tahoma, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:20px;
+}
+
+.container{
+    width:95%;
+    max-width:1100px;
+    margin:20px auto;
+}
+
+.card{
+    background:#fff;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.06);
+    margin-bottom:20px;
+}
+
+h1{
+    text-align:center;
+    color:#2563eb;
+    margin-bottom:20px;
+}
+
+.info{
+    margin-bottom:8px;
+    color:#444;
+}
+
+.search{
+    display:flex;
+    gap:10px;
+    margin:25px 0;
+}
+
+.search input{
+    flex:1;
+    padding:13px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:15px;
+    outline:none;
+    transition: 0.2s;
+}
+
+.search input:focus{
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.search button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight: 600;
+    transition:.3s;
+}
+
+.search button:hover{
+    background:#1d4ed8;
+}
+
+/* Layout Grid untuk Table dan Map */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table td{
+    padding:15px 12px;
+    border-bottom:1px solid #f0f0f0;
+}
+
+table td:first-child{
+    font-weight:bold;
+    width:35%;
+    color:#333;
+}
+
+/* Styling Box Peta */
+#map {
+    width: 100%;
+    height: 350px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+@media(max-width:768px){
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+    .search{
+        flex-direction:column;
+    }
+    .search button{
+        width:100%;
+    }
+    #map {
+        height: 280px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <h1>Geolocation API & Map</h1>
+
+        <div class="info"><b>Nama :</b> Rossa Kayla Isma Aziz</div>
+        <div class="info"><b>NIM :</b> 20240140215</div>
+
+        <div class="search">
+            <input type="text" id="inputKota" placeholder="Masukkan nama kota (contoh: Jakarta, Yogyakarta)">
+            <button onclick="cariData()">Cari Lokasi</button>
+        </div>
+
+        <div class="content-grid">
+            
+            <div>
+                <table>
+                    <tr>
+                        <td>Place Name ID</td>
+                        <td id="placeid">-</td>
+                    </tr>
+                    <tr>
+                        <td>Kota</td>
+                        <td id="lokasi">-</td>
+                    </tr>
+                    <tr>
+                        <td>Tipe</td>
+                        <td id="tipe">-</td>
+                    </tr>
+                    <tr>
+                        <td>Koordinat</td>
+                        <td id="koordinat">-</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div>
+                <div id="map"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+// 1. Inisialisasi Peta Leaflet default awal (Ditargetkan ke Indonesia secara random)
+let map = L.map('map').setView([-2.5489, 118.0149], 5); 
+
+// 2. Gunakan OpenStreetMap layer grafis gratis
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+</script>
+
+</body>
+</html>
